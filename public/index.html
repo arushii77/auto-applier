@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoApplier REST Console</title>
+  <!-- Google Fonts: Inter for UI, Fira Code for logs/code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- HEADER BAR -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="icon-terminal">&gt;_</span>
+        <h1>AutoApplier <span class="accent-text">REST Console</span></h1>
+      </div>
+      <div class="status-badge live">
+        <span class="pulse-dot"></span> API Engine: Active
+      </div>
+    </header>
+
+    <!-- MAIN BODY GRID -->
+    <main class="dashboard-grid">
+      
+      <!-- COLUMN 1: CANDIDATE PROFILE FORM -->
+      <section class="panel glass profile-panel">
+        <div class="panel-header">
+          <h2>Candidate Resume Profile</h2>
+          <div class="dropdown-container">
+            <select id="profile-select" class="form-control select-dark">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+        </div>
+        <div class="panel-body scrollable">
+          <form id="profile-form">
+            <div class="form-group">
+              <label for="cand-name">Full Name</label>
+              <input type="text" id="cand-name" class="form-control" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group col">
+                <label for="cand-email">Email Address</label>
+                <input type="email" id="cand-email" class="form-control" required>
+              </div>
+              <div class="form-group col">
+                <label for="cand-phone">Phone Number</label>
+                <input type="text" id="cand-phone" class="form-control" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cand-summary">Professional Summary</label>
+              <textarea id="cand-summary" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="cand-skills">Skills (Comma-separated)</label>
+              <input type="text" id="cand-skills" class="form-control">
+            </div>
+            
+            <div class="section-divider">Work History</div>
+            <div id="experience-list" class="nested-list">
+              <!-- Dynamically populated work entries -->
+            </div>
+
+            <div class="section-divider">Education</div>
+            <div id="education-list" class="nested-list">
+              <!-- Dynamically populated education entries -->
+            </div>
+
+            <div class="form-group resume-upload-group">
+              <label>Optional Resume PDF Upload</label>
+              <div class="file-drop-zone">
+                <input type="file" id="resume-file" accept=".pdf">
+                <p>Drag & drop or click to upload resume file</p>
+                <span id="file-name-badge" class="file-badge hidden">file.pdf</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: PORTALS & JOBS -->
+      <section class="panel glass portals-panel">
+        <div class="panel-header">
+          <h2>Target Job Portals</h2>
+        </div>
+        <div class="panel-body">
+          <div class="portals-grid" id="portals-container">
+            <!-- Dynamically populated portal cards -->
+          </div>
+
+          <div class="search-bar-container">
+            <div class="input-group">
+              <input type="text" id="search-keyword" class="form-control" placeholder="Search role (e.g. .NET Developer, Java)...">
+              <button id="search-btn" class="btn btn-primary">Search Jobs via API</button>
+            </div>
+          </div>
+
+          <div class="jobs-results-container">
+            <h3>Job Requisitions Found</h3>
+            <div class="jobs-table-wrapper scrollable">
+              <table class="jobs-table">
+                <thead>
+                  <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="jobs-tbody">
+                  <tr>
+                    <td colspan="5" class="empty-state">Select a portal and click Search to fetch listings</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: LIVE REST LOG / DEBUG TERMINAL -->
+      <section class="panel glass debug-panel">
+        <div class="panel-header">
+          <h2>REST HTTP Traffic Monitor</h2>
+          <button id="clear-logs-btn" class="btn btn-secondary btn-sm">Clear Terminal</button>
+        </div>
+        <div class="panel-body debug-body">
+          <div id="terminal-console" class="terminal-logs">
+            <div class="log-entry system-msg">
+              <span class="log-time">[11:50:07]</span> System initialized. REST candidate applier console is active.
+            </div>
+            <div class="log-entry instruction-msg">
+              <span class="log-time">[11:50:07]</span> Select a portal in the center pane, fill the profile, and click Search to inspect direct API communication logs.
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Script tags -->
+  <script src="app.js"></script>
+</body>
+</html>
